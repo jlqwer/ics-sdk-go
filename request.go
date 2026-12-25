@@ -26,10 +26,10 @@ func sha256Encode(src string) string {
 	return res
 }
 
-func PostJson(url string, postJson string) ([]byte, error) {
+func postJson(url string, postJsonStr string) ([]byte, error) {
 	client := &http.Client{}
 	var req *http.Request
-	body := io.NopCloser(strings.NewReader(postJson))
+	body := io.NopCloser(strings.NewReader(postJsonStr))
 	req, _ = http.NewRequest("POST", url, body)
 	req.Header.Set("Content-Type", "application/json; charset=utf-8")
 	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; OpenApi/4.0; +https://api.jlqwer.com/api/about)")
@@ -59,7 +59,7 @@ type apiParam struct {
 	Data      string `json:"data"`
 }
 
-func request(url string, postData interface{}) ([]byte, error) {
+func RequestApi(url string, postData interface{}) ([]byte, error) {
 	if app.AppId == 0 || app.SecretId == "" || app.SecretKey == "" {
 		info := errorInfo{
 			Code: 1005,
@@ -84,7 +84,7 @@ func request(url string, postData interface{}) ([]byte, error) {
 
 	var result []byte
 	for _, apiUrl := range urlSet {
-		result, err := PostJson(fmt.Sprintf("https://%s%s", apiUrl, url), string(paramJson))
+		result, err := postJson(fmt.Sprintf("https://%s%s", apiUrl, url), string(paramJson))
 		if err == nil {
 			return result, nil
 		}
